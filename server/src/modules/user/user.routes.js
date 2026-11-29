@@ -1,9 +1,7 @@
 import express from 'express';
-
+import validate from '../../middlewares/validate.middleware.js';
 import { register } from './user.controller.js';
 import { registerValidation } from './user.validation.js';
-
-import validate from '../../middlewares/validate.middleware.js';
 
 const router = express.Router();
 
