@@ -2,18 +2,20 @@ import cors from 'cors';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
-
+import errorHandler from './middlewares/error.middleware.js';
 import routes from './routes/index.js';
 
 const app = express();
 
+// Security
 app.use(helmet());
 app.use(cors());
 
+// Body Parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// General API rate limit
+// General API Rate Limit
 app.use(
     '/api',
     rateLimit({
@@ -24,7 +26,7 @@ app.use(
     })
 );
 
-// Routes
+// API Routes
 app.use('/api/v1', routes);
 
 // Not Found
@@ -35,18 +37,7 @@ app.use((req, res) => {
     });
 });
 
-// Global Error Handler
-app.use((err, req, res, next) => {
-    console.error(err);
-
-    const statusCode = err.statusCode || 500;
-    const message = err.statusCode ? err.message : 'Internal server error';
-
-    res.status(statusCode).json({
-        success: false,
-        message,
-        ...(err.errors && { errors: err.errors }),
-    });
-});
+// Global Error Handler (Always Last)
+app.use(errorHandler);
 
 export default app;
