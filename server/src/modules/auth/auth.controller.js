@@ -1,12 +1,10 @@
 import ApiResponse from '../../utils/ApiResponse.js';
 import asyncHandler from '../../utils/asyncHandler.js';
-
 import {
     accessCookieOptions,
     clearAuthCookies,
     refreshCookieOptions,
 } from '../../utils/cookie.js';
-
 import { loginUser, refreshAccessToken } from './auth.service.js';
 
 // Login
@@ -37,8 +35,6 @@ export const refresh = asyncHandler(async (req, res) => {
         new ApiResponse(200, 'Access token refreshed successfully')
     );
 });
-
-
 
 // Logout
 export const logout = asyncHandler(async (req, res) => {
