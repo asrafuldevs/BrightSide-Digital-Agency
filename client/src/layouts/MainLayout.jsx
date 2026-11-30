@@ -1,19 +1,18 @@
-import { Link, Outlet } from 'react-router';
-import { ModeToggle } from '../components/mode-toggle';
+import { Outlet } from 'react-router';
+import Footer from '../components/shared/Footer';
+import Navbar from '../components/shared/Navbar';
 
 const MainLayout = () => {
     return (
-        <div>
-            <nav className='flex gap-5 bg-gray-900 text-white'>
-                <Link to='/'>Home</Link>
-                <Link to='/about'>About</Link>
-                <ModeToggle />
-            </nav>
+        <>
+            <Navbar />
 
             <main className=''>
                 <Outlet />
             </main>
-        </div>
+
+            <Footer />
+        </>
     );
 };
 

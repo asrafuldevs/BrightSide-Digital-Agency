@@ -35,26 +35,26 @@ function FaqItem({ index, question, answer }) {
             value={`item-${index}`}
             className='border-b border-[#e6ebe2] dark:border-[#344337]'
         >
-            <AccordionTrigger className='grid min-h-20.5 grid-cols-[2.5rem_minmax(0,1fr)_2rem] items-center gap-[0.6rem] px-1 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#6a9c24] max-[700px]:min-h-19 max-[700px]:grid-cols-[2rem_minmax(0,1fr)_2rem] max-[700px]:gap-[0.4rem]'>
+            <AccordionTrigger className='group grid min-h-20.5 w-full grid-cols-[2.5rem_minmax(0,1fr)_2rem] items-center gap-[0.6rem] px-1 py-4 text-left hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#6a9c24] :data-[slot=accordion-trigger-icon]]:hidden max-[700px]:min-h-19 max-[700px]:grid-cols-[2rem_minmax(0,1fr)_2rem] max-[700px]:gap-[0.4rem]'>
                 <span className='text-[0.66rem] font-bold tracking-[0.06em] text-[#91a085]'>
                     {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <span className='text-[clamp(0.9rem,1.5vw,1.05rem)] font-bold leading-[1.45] tracking-tight text-[#26352b] transition-colors duration-180 group-hover:text-[#5b8c20] group-data-[state=open]:text-[#5b8c20] dark:text-[#e6ede5] dark:group-hover:text-[#5b8c20] dark:group-data-[state=open]:text-[#5b8c20]'>
+                <span className='text-[clamp(0.9rem,1.5vw,1.05rem)] font-bold leading-[1.45] tracking-tight text-[#26352b] transition-colors duration-180 group-hover:text-[#5b8c20] group-data-open:text-[#c7f36b] dark:text-[#e6ede5] dark:group-hover:text-[#c7f36b]'>
                     {question}
                 </span>
 
                 <span
                     aria-hidden='true'
-                    className='relative block size-7.5 justify-self-end rounded-full bg-[#f0f5e9] transition-[background-color,transform] duration-180 group-data-[state=open]:rotate-45 group-data-[state=open]:bg-[#c7f36b] dark:bg-[#29382c] dark:group-data-[state=open]:bg-[#c7f36b]'
+                    className='relative block size-7.5 justify-self-end rounded-full bg-[#f0f5e9] transition-[background-color,transform] duration-180 group-data-open:rotate-45 group-data-open:bg-[#c7f36b] dark:bg-[#29382c] dark:group-data-open:bg-[#c7f36b]'
                 >
-                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 bg-[#527b2b] dark:bg-[#c7f36b]' />
-                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 rotate-90 bg-[#527b2b] transition-transform duration-180 group-data-[state=open]:rotate-0 dark:bg-[#c7f36b]' />
+                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 bg-[#527b2b] group-data-open:bg-[#17231f] dark:bg-[#c7f36b] dark:group-data-open:bg-[#17231f]' />
+                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 rotate-90 bg-[#527b2b] transition-transform duration-180 group-data-open:rotate-0 group-data-open:bg-[#17231f] dark:bg-[#c7f36b] dark:group-data-open:bg-[#17231f]' />
                 </span>
             </AccordionTrigger>
 
             <AccordionContent>
-                <p className='m-0 pb-[1.35rem] pl-[3.1rem] pr-10 text-[0.88rem] leading-[1.7] text-[#78827b] opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100 dark:text-[#aebbb0] max-[700px]:pl-[2.4rem] max-[700px]:pr-0'>
+                <p className='m-0 pb-[1.35rem] pl-[3.1rem] pr-10 text-[0.88rem] leading-[1.7] text-[#78827b] dark:text-[#aebbb0] max-[700px]:pl-[2.4rem] max-[700px]:pr-0'>
                     {answer}
                 </p>
             </AccordionContent>
