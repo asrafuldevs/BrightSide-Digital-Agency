@@ -1,3 +1,4 @@
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
@@ -9,7 +10,15 @@ const app = express();
 
 // Security
 app.use(helmet());
-app.use(cors());
+app.use(
+    cors({
+        origin: process.env.CLIENT_URL,
+        credentials: true,
+    })
+);
+
+// Cookie Parser
+app.use(cookieParser());
 
 // Body Parser
 app.use(express.json());
