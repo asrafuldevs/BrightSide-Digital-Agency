@@ -56,7 +56,7 @@ export default function Approach() {
         }
         `}</style>
 
-            <div className='mx-auto grid max-w-287.5 grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16'>
+            <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16'>
                 {/* Left: Copy */}
                 <div>
                     <Eyebrow>The Brightside way</Eyebrow>

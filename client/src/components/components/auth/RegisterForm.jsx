@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { registerUser } from '@/services/user.service';
 import { Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -24,7 +25,7 @@ export default function RegisterForm({ onRegister }) {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    function handleSubmit(e) {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
 
@@ -51,25 +52,28 @@ export default function RegisterForm({ onRegister }) {
 
         setIsSubmitting(true);
 
-        console.log({
-            name: name.trim(),
-            email: email.trim(),
-            phoneNumber: phoneNumber.trim(),
-            password,
-        });
+        try {
+            const response = await registerUser({
+                name: name.trim(),
+                email: email.trim(),
+                phoneNumber: phoneNumber.trim(),
+                password,
+            });
 
-        setTimeout(() => {
-            setIsSubmitting(false);
+            console.log(response);
+
             if (onRegister) {
-                onRegister({
-                    name: name.trim(),
-                    email: email.trim(),
-                    phoneNumber: phoneNumber.trim(),
-                    password,
-                });
+                onRegister(response);
             }
-        }, 500);
-    }
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                    'Registration failed. Please try again.'
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <Card className='w-full max-w-md rounded-3xl border border-white/12 bg-[#202f29]/95 p-6 text-white shadow-2xl sm:p-8'>

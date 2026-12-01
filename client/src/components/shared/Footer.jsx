@@ -37,7 +37,7 @@ export default function Footer() {
             id='contact'
             className='relative overflow-hidden border-t border-white/10 bg-[radial-gradient(circle_at_88%_12%,rgb(145_194_83/16%),transparent_38%),#17231f] px-6 pt-20 pb-8 text-white lg:px-24 lg:pt-24'
         >
-            <div className='mx-auto max-w-287.5'>
+            <div className='mx-auto max-w-7xl'>
                 {/* Top Main Grid */}
                 <div className='grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8'>
                     {/* Column 1: Brand + Social Icons (4 cols) */}

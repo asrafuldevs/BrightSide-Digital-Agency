@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { loginUser } from '@/services/auth.service';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -21,7 +22,7 @@ export default function LoginForm({ onLogin }) {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    function handleSubmit(e) {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
 
@@ -32,15 +33,26 @@ export default function LoginForm({ onLogin }) {
 
         setIsSubmitting(true);
 
-        console.log(email, password);
+        try {
+            const response = await loginUser({
+                email: email.trim(),
+                password,
+            });
 
-        setTimeout(() => {
-            setIsSubmitting(false);
+            console.log(response);
+
             if (onLogin) {
-                onLogin({ email, password, rememberMe });
+                onLogin(response);
             }
-        }, 500);
-    }
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                    'Invalid email or password. Please try again.'
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <Card className='w-full max-w-md rounded-3xl border border-white/12 bg-[#202f29]/95 p-6 text-white shadow-2xl sm:p-8'>

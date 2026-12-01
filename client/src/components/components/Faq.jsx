@@ -69,7 +69,7 @@ export default function Faq() {
             aria-labelledby='faq-title'
             className='bg-white px-[clamp(1.25rem,9vw,9rem)] py-[clamp(4.5rem,9vw,8rem)] dark:bg-[#151e18] max-[700px]:px-5 max-[700px]:py-18'
         >
-            <div className='mx-auto grid max-w-287.5 grid-cols-[minmax(260px,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(2.5rem,8vw,8rem)] max-[700px]:grid-cols-1 max-[700px]:gap-10'>
+            <div className='mx-auto grid max-w-7xl grid-cols-[minmax(260px,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(2.5rem,8vw,8rem)] max-[700px]:grid-cols-1 max-[700px]:gap-10'>
                 {/* Intro (sticky on desktop) */}
                 <div className='sticky top-30 max-[700px]:static'>
                     <Eyebrow>Good questions</Eyebrow>

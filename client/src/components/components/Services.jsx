@@ -51,7 +51,7 @@ export default function Services() {
             aria-labelledby='services-title'
             className='relative overflow-hidden bg-[radial-gradient(ellipse_at_92%_10%,rgb(91_140_32/22%),transparent_32%),#17231f] px-6 py-20 text-white lg:px-24 lg:py-28'
         >
-            <div className='mx-auto max-w-287.5'>
+            <div className='mx-auto max-w-7xl'>
                 {/* Header */}
                 <div className='mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end'>
                     <div className='max-w-172.5'>
@@ -124,7 +124,7 @@ export default function Services() {
                                     </ul>
                                 </CardContent>
 
-                                <CardFooter className='mt-auto border-t border-white/12 p-0 pt-4'>
+                                <CardFooter className='mt-auto mb-4 border-t border-white/12 p-0 pt-4'>
                                     <a
                                         href={service.href}
                                         className='inline-flex w-full items-center justify-between text-[0.78rem] font-bold text-[#c7f36b] no-underline'
