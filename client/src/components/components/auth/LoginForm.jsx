@@ -12,9 +12,11 @@ import { Label } from '@/components/ui/label';
 import { loginUser } from '@/services/auth.service';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { toast } from 'sonner';
 
-export default function LoginForm({ onLogin }) {
+// Handles user sign-in and redirects back to the previous page or home
+export default function LoginForm() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -22,6 +24,10 @@ export default function LoginForm({ onLogin }) {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // Submits login credentials and navigates on success
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
@@ -34,16 +40,16 @@ export default function LoginForm({ onLogin }) {
         setIsSubmitting(true);
 
         try {
+            // eslint-disable-next-line no-unused-vars
             const response = await loginUser({
                 email: email.trim(),
                 password,
             });
 
-            console.log(response);
+            toast.success('Successfully signed in!');
 
-            if (onLogin) {
-                onLogin(response);
-            }
+            const redirectPath = location.state?.from?.pathname || '/';
+            navigate(redirectPath, { replace: true });
         } catch (error) {
             setError(
                 error.response?.data?.message ||
@@ -55,12 +61,12 @@ export default function LoginForm({ onLogin }) {
     };
 
     return (
-        <Card className='w-full max-w-md rounded-3xl border border-white/12 bg-[#202f29]/95 p-6 text-white shadow-2xl sm:p-8'>
-            <CardHeader className='space-y-2 p-0'>
-                <CardTitle className='text-2xl font-bold tracking-tight text-[#f1f5ee] sm:text-3xl'>
+        <Card className='w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-8'>
+            <CardHeader className='space-y-1.5 p-0'>
+                <CardTitle className='text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl'>
                     Welcome back
                 </CardTitle>
-                <CardDescription className='text-sm text-[#aeb9b1]'>
+                <CardDescription className='text-sm text-slate-600 dark:text-slate-400'>
                     Sign in with your email and password to continue.
                 </CardDescription>
             </CardHeader>
@@ -70,7 +76,7 @@ export default function LoginForm({ onLogin }) {
                     {error && (
                         <div
                             role='alert'
-                            className='rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-200'
+                            className='rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300'
                         >
                             {error}
                         </div>
@@ -80,14 +86,14 @@ export default function LoginForm({ onLogin }) {
                     <div className='space-y-2'>
                         <Label
                             htmlFor='login-email'
-                            className='text-xs font-semibold tracking-wide text-[#dce8d9] uppercase'
+                            className='text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300'
                         >
                             Email address
                         </Label>
                         <div className='relative'>
                             <Mail
                                 aria-hidden='true'
-                                className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#8fa095]'
+                                className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400'
                             />
                             <Input
                                 id='login-email'
@@ -96,7 +102,7 @@ export default function LoginForm({ onLogin }) {
                                 placeholder='you@example.com'
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className='h-12 rounded-2xl border-white/12 bg-[#17231f]/80 pr-4 pl-10 text-sm text-[#f1f5ee] placeholder:text-[#7c8c82] focus-visible:border-[#c7f36b] focus-visible:ring-0'
+                                className='h-11 rounded-xl border-slate-300 bg-slate-50 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-lime-600 focus-visible:ring-0 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus-visible:border-lime-400'
                             />
                         </div>
                     </div>
@@ -106,13 +112,13 @@ export default function LoginForm({ onLogin }) {
                         <div className='flex items-center justify-between'>
                             <Label
                                 htmlFor='login-password'
-                                className='text-xs font-semibold tracking-wide text-[#dce8d9] uppercase'
+                                className='text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300'
                             >
                                 Password
                             </Label>
                             <Link
                                 to='#forgot-password'
-                                className='text-xs font-medium text-[#c7f36b] no-underline hover:underline'
+                                className='text-xs font-semibold text-lime-700 no-underline hover:underline dark:text-lime-400'
                             >
                                 Forgot password?
                             </Link>
@@ -121,7 +127,7 @@ export default function LoginForm({ onLogin }) {
                         <div className='relative'>
                             <Lock
                                 aria-hidden='true'
-                                className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#8fa095]'
+                                className='pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400'
                             />
                             <Input
                                 id='login-password'
@@ -130,7 +136,7 @@ export default function LoginForm({ onLogin }) {
                                 placeholder='Enter your password'
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className='h-12 rounded-2xl border-white/12 bg-[#17231f]/80 pr-11 pl-10 text-sm text-[#f1f5ee] placeholder:text-[#7c8c82] focus-visible:border-[#c7f36b] focus-visible:ring-0'
+                                className='h-11 rounded-xl border-slate-300 bg-slate-50 pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-lime-600 focus-visible:ring-0 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus-visible:border-lime-400'
                             />
                             <button
                                 type='button'
@@ -140,7 +146,7 @@ export default function LoginForm({ onLogin }) {
                                         ? 'Hide password'
                                         : 'Show password'
                                 }
-                                className='absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-[#96a39a] transition-colors hover:text-[#c7f36b]'
+                                className='absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                             >
                                 {showPassword ? (
                                     <EyeOff className='size-4' />
@@ -158,11 +164,11 @@ export default function LoginForm({ onLogin }) {
                             type='checkbox'
                             checked={rememberMe}
                             onChange={(e) => setRememberMe(e.target.checked)}
-                            className='size-4 rounded border-white/20 bg-[#17231f] accent-[#c7f36b]'
+                            className='size-4 rounded border-slate-300 accent-lime-500 dark:border-slate-700'
                         />
                         <Label
                             htmlFor='remember-me'
-                            className='cursor-pointer text-xs font-normal text-[#aeb9b1]'
+                            className='cursor-pointer text-xs font-normal text-slate-600 dark:text-slate-400'
                         >
                             Keep me signed in on this device
                         </Label>
@@ -171,19 +177,19 @@ export default function LoginForm({ onLogin }) {
                     <Button
                         type='submit'
                         disabled={isSubmitting}
-                        className='h-12 w-full rounded-full bg-[#c7f36b] px-6 text-sm font-bold text-[#17231f] shadow-[0_10px_24px_rgb(199_243_107/18%)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#b6e651] disabled:opacity-60'
+                        className='h-11 w-full rounded-full bg-lime-400 px-6 text-sm font-bold text-slate-950 transition-colors hover:bg-lime-500 disabled:opacity-60'
                     >
                         {isSubmitting ? 'Signing in...' : 'Sign in →'}
                     </Button>
                 </form>
             </CardContent>
 
-            <CardFooter className='mt-6 mb-4 justify-center border-t border-white/10 p-0 pt-5'>
-                <p className='m-0 text-xs text-[#96a39a]'>
+            <CardFooter className='mt-6 mb-4 justify-center border-t border-slate-200 p-0 pt-5 dark:border-slate-800 bg-transparent dark:bg-transparent'>
+                <p className='text-xs text-slate-600 dark:text-slate-400'>
                     Don’t have an account?{' '}
                     <Link
                         to='/register'
-                        className='font-semibold text-[#c7f36b] no-underline hover:underline'
+                        className='font-semibold text-lime-700 no-underline hover:underline dark:text-lime-400'
                     >
                         Create one
                     </Link>
