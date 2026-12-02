@@ -1,7 +1,13 @@
+import AboutHero from '../components/components/about/AboutHero';
+import MissionVision from '../components/components/about/MissionVision';
+import TeamSection from '../components/components/about/TeamSection';
+
 const About = () => {
     return (
         <div>
-            <h1 className='text-3xl font-bold'>About Page</h1>
+            <AboutHero />
+            <MissionVision />
+            <TeamSection />
         </div>
     );
 };
