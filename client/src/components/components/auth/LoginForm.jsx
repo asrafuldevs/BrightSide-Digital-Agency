@@ -10,6 +10,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { loginUser } from '@/services/auth.service';
+import { useAuthStore } from '@/store/auth.store';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -23,6 +24,7 @@ export default function LoginForm() {
     const [rememberMe, setRememberMe] = useState(true);
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const setUser = useAuthStore((state) => state.setUser);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -40,11 +42,15 @@ export default function LoginForm() {
         setIsSubmitting(true);
 
         try {
-            // eslint-disable-next-line no-unused-vars
             const response = await loginUser({
                 email: email.trim(),
                 password,
             });
+
+            const loggedInUser = response?.data?.user ?? response?.data ?? null;
+            if (loggedInUser) {
+                setUser(loggedInUser);
+            }
 
             toast.success('Successfully signed in!');
 

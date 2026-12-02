@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { getCurrentUser } from '../services/auth.service';
 import { useAuthStore } from '../store/auth.store';
 
+// Loads the authenticated user once when the app starts
 const useAuth = () => {
     const setUser = useAuthStore((state) => state.setUser);
     const clearAuth = useAuthStore((state) => state.clearAuth);
@@ -13,8 +14,11 @@ const useAuth = () => {
         const initializeAuth = async () => {
             try {
                 const response = await getCurrentUser();
+                const currentUser =
+                    response?.data?.user ?? response?.data ?? null;
+
                 if (isMounted) {
-                    setUser(response.data.user);
+                    setUser(currentUser);
                 }
             } catch (error) {
                 if (isMounted) {

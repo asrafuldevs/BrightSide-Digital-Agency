@@ -26,7 +26,7 @@ export default function Approach() {
     return (
         <section
             aria-labelledby='approach-title'
-            className='relative overflow-hidden bg-[radial-gradient(ellipse_at_82%_25%,rgb(91_140_32/22%),transparent_30%),#17231f] px-6 py-20 text-white lg:px-24 lg:py-28'
+            className='relative overflow-hidden bg-stone-50 px-6 py-20 text-stone-900 dark:bg-[#17231f] dark:text-stone-50 lg:px-24 lg:py-28'
         >
             <style>{`
         @keyframes spinRight {
@@ -56,20 +56,22 @@ export default function Approach() {
         }
         `}</style>
 
-            <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16'>
+            <div className='mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16'>
                 {/* Left: Copy */}
-                <div>
+                <div className='lg:col-span-7'>
                     <Eyebrow>The Brightside way</Eyebrow>
 
                     <h2
                         id='approach-title'
-                        className='mt-4 mb-4 max-w-162.5 text-[clamp(2.7rem,5vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.075em] text-white'
+                        className='mt-4 mb-5 max-w-2xl text-4xl font-bold leading-none tracking-tight text-stone-900 sm:text-5xl lg:text-6xl dark:text-white'
                     >
                         Good marketing should feel like{' '}
-                        <span className='text-[#c7f36b]'>momentum.</span>
+                        <span className='text-lime-700 dark:text-[#c7f36b]'>
+                            momentum.
+                        </span>
                     </h2>
 
-                    <p className='m-0 max-w-127.5 text-[0.96rem] leading-[1.75] text-[#b0bbb3]'>
+                    <p className='max-w-xl text-base leading-relaxed text-stone-600 dark:text-stone-300'>
                         Less noise. More direction. We bring the right thinking,
                         creative, and channel expertise together around the
                         goals that matter to your business.
@@ -77,7 +79,7 @@ export default function Approach() {
 
                     <a
                         href='#contact'
-                        className='group mt-6 inline-flex items-center gap-3 text-[0.86rem] font-bold text-[#c7f36b] no-underline'
+                        className='group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-lime-700 hover:text-lime-800 dark:text-[#c7f36b] dark:hover:text-lime-200'
                     >
                         <span>Let’s make progress together</span>
                         <span
@@ -92,32 +94,32 @@ export default function Approach() {
                 {/* Right: Circular Orbit Visual */}
                 <div
                     aria-label='Strategy, creative, and performance come together to drive growth'
-                    className='relative mx-auto grid aspect-square w-full max-w-95 place-items-center'
+                    className='relative mx-auto grid aspect-square w-full max-w-sm place-items-center lg:col-span-5'
                 >
-                    {/* Outer ring + dots rotating clockwise  */}
+                    {/* Outer ring + dots rotating clockwise */}
                     <div
                         aria-hidden='true'
-                        className='orbit-spin-right absolute inset-[6%] rounded-full border border-[#c7f36b]/30'
+                        className='orbit-spin-right absolute inset-4 rounded-full border border-lime-700/25 dark:border-[#c7f36b]/30'
                     >
-                        <span className='absolute top-[14%] left-[16%] size-3 rounded-full border-2 border-[#17231f] bg-[#c7f36b] shadow-[0_0_12px_rgb(199_243_107/60%)]' />
-                        <span className='absolute right-[12%] bottom-[22%] size-2.5 rounded-full bg-[#ffc2a8] shadow-[0_0_10px_rgb(255_194_168/50%)]' />
+                        <span className='absolute top-[14%] left-[16%] h-3 w-3 rounded-full border-2 border-stone-50 bg-lime-600 dark:border-[#17231f] dark:bg-[#c7f36b]' />
+                        <span className='absolute right-[12%] bottom-[22%] h-2.5 w-2.5 rounded-full bg-amber-500 dark:bg-[#ffc2a8]' />
                     </div>
 
-                    {/* Inner dashed ring rotating counter-clockwise  */}
+                    {/* Inner dashed ring rotating counter-clockwise */}
                     <div
                         aria-hidden='true'
-                        className='orbit-spin-left absolute inset-[20%] rounded-full border border-dashed border-white/25'
+                        className='orbit-spin-left absolute inset-14 rounded-full border border-dashed border-stone-400/50 dark:border-white/25'
                     />
 
-                    {/* Center lime circle */}
-                    <div className='relative z-10 grid aspect-square w-[42%] place-content-center justify-items-center gap-1.5 rounded-full border border-white/50 bg-[radial-gradient(circle_at_30%_25%,#e1ff9f,#c7f36b_65%)] text-[#17231f] shadow-[0_0_60px_rgb(199_243_107/22%)]'>
+                    {/* Center circle */}
+                    <div className='relative z-10 grid aspect-square w-40 place-content-center justify-items-center gap-1.5 rounded-full border border-lime-700/20 bg-lime-300 text-stone-900 shadow-sm dark:border-white/40 dark:bg-[#c7f36b] dark:text-[#17231f]'>
                         <span
                             aria-hidden='true'
-                            className='grid size-7 place-items-center rounded-lg bg-[#17231f]/10 text-sm font-extrabold'
+                            className='grid h-7 w-7 place-items-center rounded-lg bg-stone-900/10 text-sm font-extrabold'
                         >
                             B
                         </span>
-                        <strong className='text-center text-base leading-none tracking-[-0.04em] sm:text-lg'>
+                        <strong className='text-center text-base leading-tight font-bold'>
                             Good
                             <br />
                             growth
@@ -125,47 +127,47 @@ export default function Approach() {
                     </div>
 
                     {/* Orbit pills */}
-                    <span className='absolute top-[8%] right-[14%] z-20 rounded-full border border-white/15 bg-[#27372e] px-3.5 py-1.5 text-xs font-bold text-white shadow-md'>
+                    <span className='absolute top-[8%] right-[12%] z-20 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-800 shadow-sm dark:border-white/15 dark:bg-[#27372e] dark:text-white'>
                         Strategy
                     </span>
 
-                    <span className='absolute bottom-[14%] left-[2%] z-20 rounded-full border border-white/15 bg-[#27372e] px-3.5 py-1.5 text-xs font-bold text-white shadow-md'>
+                    <span className='absolute bottom-[14%] left-[2%] z-20 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-800 shadow-sm dark:border-white/15 dark:bg-[#27372e] dark:text-white'>
                         Creative
                     </span>
 
-                    <span className='absolute right-0 bottom-[30%] z-20 rounded-full border border-white/15 bg-[#27372e] px-3.5 py-1.5 text-xs font-bold text-white shadow-md'>
+                    <span className='absolute right-0 bottom-[30%] z-20 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-800 shadow-sm dark:border-white/15 dark:bg-[#27372e] dark:text-white'>
                         Performance
                     </span>
 
                     {/* Sparkles */}
                     <span
                         aria-hidden='true'
-                        className='absolute top-[25%] right-[3%] text-lg text-[#ffc2a8]'
+                        className='absolute top-[25%] right-[3%] text-lg text-amber-500 dark:text-[#ffc2a8]'
                     >
                         ✳
                     </span>
                     <span
                         aria-hidden='true'
-                        className='absolute right-[32%] bottom-[8%] text-xs text-[#c7f36b]'
+                        className='absolute right-[32%] bottom-[8%] text-xs text-lime-700 dark:text-[#c7f36b]'
                     >
                         ✳
                     </span>
                 </div>
 
                 {/* Bottom 3 Principles */}
-                <div className='col-span-full mt-4 grid grid-cols-1 gap-6 border-t border-white/15 pt-7 md:grid-cols-3'>
+                <div className='col-span-full mt-4 grid grid-cols-1 gap-6 border-t border-stone-200 pt-8 dark:border-white/15 md:grid-cols-3'>
                     {principles.map((item) => (
                         <Card
                             key={item.number}
-                            className='rounded-none border-0 bg-transparent p-3 pr-4 text-white shadow-none'
+                            className='rounded-none border-0 bg-transparent p-2 text-stone-900 shadow-none dark:text-white'
                         >
-                            <span className='text-[0.65rem] font-bold tracking-widest text-[#c7f36b]'>
+                            <span className='text-xs font-bold tracking-wider text-lime-700 dark:text-[#c7f36b]'>
                                 {item.number}
                             </span>
-                            <h3 className='mt-2.5 mb-1.5 text-base font-bold tracking-tight text-white'>
+                            <h3 className='mt-2 mb-1.5 text-base font-bold text-stone-900 dark:text-white'>
                                 {item.title}
                             </h3>
-                            <p className='m-0 max-w-72.5 text-[0.78rem] leading-[1.65] text-[#aeb9b1]'>
+                            <p className='max-w-xs text-sm leading-relaxed text-stone-600 dark:text-stone-300'>
                                 {item.description}
                             </p>
                         </Card>

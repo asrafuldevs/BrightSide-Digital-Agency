@@ -5,6 +5,8 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Minus, Plus } from 'lucide-react';
+import { useState } from 'react';
 
 const faqs = [
     {
@@ -29,32 +31,47 @@ const faqs = [
     },
 ];
 
-function FaqItem({ index, question, answer }) {
+function FaqItem({ index, question, answer, isOpen }) {
     return (
         <AccordionItem
             value={`item-${index}`}
-            className='border-b border-[#e6ebe2] dark:border-[#344337]'
+            className='border-b border-stone-200 transition-colors dark:border-white/10'
         >
-            <AccordionTrigger className='group grid min-h-20.5 w-full grid-cols-[2.5rem_minmax(0,1fr)_2rem] items-center gap-[0.6rem] px-1 py-4 text-left hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#6a9c24] :data-[slot=accordion-trigger-icon]]:hidden max-[700px]:min-h-19 max-[700px]:grid-cols-[2rem_minmax(0,1fr)_2rem] max-[700px]:gap-[0.4rem]'>
-                <span className='text-[0.66rem] font-bold tracking-[0.06em] text-[#91a085]'>
-                    {String(index + 1).padStart(2, '0')}
-                </span>
+            <AccordionTrigger className='group flex w-full items-center justify-between gap-4 py-5 text-left hover:no-underline [&>svg]:hidden :data-[slot=accordion-trigger-icon]]:hidden'>
+                <div className='flex items-baseline gap-4 sm:gap-6'>
+                    <span className='text-xs font-bold tracking-wider text-lime-700 dark:text-[#c7f36b]'>
+                        {String(index + 1).padStart(2, '0')}
+                    </span>
 
-                <span className='text-[clamp(0.9rem,1.5vw,1.05rem)] font-bold leading-[1.45] tracking-tight text-[#26352b] transition-colors duration-180 group-hover:text-[#5b8c20] group-data-open:text-[#c7f36b] dark:text-[#e6ede5] dark:group-hover:text-[#c7f36b]'>
-                    {question}
-                </span>
+                    <span
+                        className={`text-base font-bold leading-snug tracking-tight transition-colors sm:text-lg ${
+                            isOpen
+                                ? 'text-lime-700 dark:text-[#c7f36b]'
+                                : 'text-stone-900 group-hover:text-lime-700 dark:text-stone-100 dark:group-hover:text-[#c7f36b]'
+                        }`}
+                    >
+                        {question}
+                    </span>
+                </div>
 
                 <span
                     aria-hidden='true'
-                    className='relative block size-7.5 justify-self-end rounded-full bg-[#f0f5e9] transition-[background-color,transform] duration-180 group-data-open:rotate-45 group-data-open:bg-[#c7f36b] dark:bg-[#29382c] dark:group-data-open:bg-[#c7f36b]'
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-200 ${
+                        isOpen
+                            ? 'border-lime-600 bg-[#c7f36b] text-[#17231f]'
+                            : 'border-stone-200 bg-stone-100 text-stone-700 group-hover:border-lime-600/50 group-hover:bg-lime-50 group-hover:text-lime-800 dark:border-white/15 dark:bg-[#202e27] dark:text-stone-200 dark:group-hover:border-[#c7f36b]/50 dark:group-hover:text-[#c7f36b]'
+                    }`}
                 >
-                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 bg-[#527b2b] group-data-open:bg-[#17231f] dark:bg-[#c7f36b] dark:group-data-open:bg-[#17231f]' />
-                    <span className='absolute left-1/2 top-1/2 h-[1.5px] w-2.75 -translate-x-1/2 -translate-y-1/2 rotate-90 bg-[#527b2b] transition-transform duration-180 group-data-open:rotate-0 group-data-open:bg-[#17231f] dark:bg-[#c7f36b] dark:group-data-open:bg-[#17231f]' />
+                    {isOpen ? (
+                        <Minus className='h-4 w-4' />
+                    ) : (
+                        <Plus className='h-4 w-4' />
+                    )}
                 </span>
             </AccordionTrigger>
 
-            <AccordionContent>
-                <p className='m-0 pb-[1.35rem] pl-[3.1rem] pr-10 text-[0.88rem] leading-[1.7] text-[#78827b] dark:text-[#aebbb0] max-[700px]:pl-[2.4rem] max-[700px]:pr-0'>
+            <AccordionContent className='pb-6 pt-1 pl-8 pr-4 sm:pl-12 sm:pr-12'>
+                <p className='m-0 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-300'>
                     {answer}
                 </p>
             </AccordionContent>
@@ -63,26 +80,30 @@ function FaqItem({ index, question, answer }) {
 }
 
 export default function Faq() {
+    const [openItems, setOpenItems] = useState(['item-0']);
+
     return (
         <section
             id='faq'
             aria-labelledby='faq-title'
-            className='bg-white px-[clamp(1.25rem,9vw,9rem)] py-[clamp(4.5rem,9vw,8rem)] dark:bg-[#151e18] max-[700px]:px-5 max-[700px]:py-18'
+            className='bg-white px-6 py-20 text-stone-900 dark:bg-[#17231f] dark:text-white lg:px-24 lg:py-28'
         >
-            <div className='mx-auto grid max-w-7xl grid-cols-[minmax(260px,0.8fr)_minmax(0,1.2fr)] items-start gap-[clamp(2.5rem,8vw,8rem)] max-[700px]:grid-cols-1 max-[700px]:gap-10'>
-                {/* Intro (sticky on desktop) */}
-                <div className='sticky top-30 max-[700px]:static'>
+            <div className='mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16'>
+                {/* Left: Intro */}
+                <div className='lg:sticky lg:top-28 lg:col-span-5'>
                     <Eyebrow>Good questions</Eyebrow>
 
                     <h2
                         id='faq-title'
-                        className='my-4 text-[clamp(2.5rem,4.5vw,4.25rem)] font-bold leading-[0.99] tracking-[-0.075em] text-[#17231f] dark:text-[#edf2eb] max-[700px]:max-w-125 max-[700px]:text-[clamp(2.5rem,11vw,3.5rem)]'
+                        className='mt-4 mb-4 text-4xl font-bold leading-none tracking-tight text-stone-900 sm:text-5xl dark:text-white'
                     >
                         A few things you might be{' '}
-                        <span className='text-[#6a9c24]'>wondering.</span>
+                        <span className='text-lime-700 dark:text-[#c7f36b]'>
+                            wondering.
+                        </span>
                     </h2>
 
-                    <p className='m-0 max-w-90 text-[0.95rem] leading-[1.7] text-[#78827b] dark:text-[#aebbb0]'>
+                    <p className='m-0 max-w-md text-base leading-relaxed text-stone-600 dark:text-stone-300'>
                         Every business is different. Here are a few helpful
                         starting points—we’re happy to talk through the details
                         with you.
@@ -90,30 +111,39 @@ export default function Faq() {
 
                     <a
                         href='mailto:hello@brightside.digital'
-                        className='group mt-8 grid gap-[0.4rem] text-[0.75rem] text-[#89938b] no-underline max-[700px]:mt-5'
+                        className='group mt-8 inline-flex flex-col gap-1 text-xs font-medium text-stone-500 no-underline dark:text-stone-400'
                     >
-                        Have another question?
-                        <strong className='inline-flex items-center gap-2 text-[0.85rem] font-bold text-[#36502b] dark:text-[#dce8d9]'>
-                            Talk to our team
+                        <span>Have another question?</span>
+                        <span className='inline-flex items-center gap-1.5 text-sm font-bold text-stone-900 transition-colors group-hover:text-lime-700 dark:text-white dark:group-hover:text-[#c7f36b]'>
+                            <span>Talk to our team</span>
                             <span
                                 aria-hidden='true'
-                                className='text-[#6a9c24] transition-transform duration-180 group-hover:-translate-y-0.5 group-hover:translate-x-0.75'
+                                className='text-lime-700 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-[#c7f36b]'
                             >
                                 ↗
                             </span>
-                        </strong>
+                        </span>
                     </a>
                 </div>
 
-                {/* Accordion list */}
-                <Accordion
-                    type='multiple'
-                    className='border-t border-[#e6ebe2] dark:border-[#344337]'
-                >
-                    {faqs.map((faq, i) => (
-                        <FaqItem key={faq.question} index={i} {...faq} />
-                    ))}
-                </Accordion>
+                {/* Right: Accordion list */}
+                <div className='lg:col-span-7'>
+                    <Accordion
+                        type='multiple'
+                        value={openItems}
+                        onValueChange={setOpenItems}
+                        className='border-t border-stone-200 dark:border-white/10'
+                    >
+                        {faqs.map((faq, i) => (
+                            <FaqItem
+                                key={faq.question}
+                                index={i}
+                                isOpen={openItems.includes(`item-${i}`)}
+                                {...faq}
+                            />
+                        ))}
+                    </Accordion>
+                </div>
             </div>
         </section>
     );

@@ -22,6 +22,15 @@ export const login = asyncHandler(async (req, res) => {
     res.status(200).json(new ApiResponse(200, 'Login successful', user));
 });
 
+// Get Current User
+export const getCurrentUser = asyncHandler(async (req, res) => {
+    const user = req.user;
+
+    res.status(200).json(
+        new ApiResponse(200, 'Current user fetched successfully', user)
+    );
+});
+
 // Refresh Access Token
 export const refresh = asyncHandler(async (req, res) => {
     const refreshToken = req.cookies?.refreshToken;

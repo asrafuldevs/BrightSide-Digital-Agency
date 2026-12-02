@@ -13,7 +13,7 @@ export const refreshCookieOptions = {
     secure: isProduction,
     sameSite: 'strict',
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/api/v1/auth/refresh',
+    path: '/',
 };
 
 // Clear both authentication cookies
@@ -29,6 +29,6 @@ export const clearAuthCookies = (res) => {
         httpOnly: true,
         secure: isProduction,
         sameSite: 'strict',
-        path: '/api/v1/auth/refresh',
+        path: '/',
     });
 };
