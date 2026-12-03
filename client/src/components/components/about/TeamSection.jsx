@@ -92,9 +92,9 @@ export default function TeamSection() {
                                 onClick={() => setActive(index)}
                                 onMouseEnter={() => setActive(index)}
                                 onFocus={() => setActive(index)}
-                                className={`relative block w-full cursor-pointer overflow-hidden rounded-3xl border p-0 text-left transition-[flex-grow,height,border-color] duration-500 ease-out outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 motion-reduce:transition-none dark:focus-visible:ring-[#c7f36b] dark:focus-visible:ring-offset-[#17231f] lg:h-[30rem] ${
+                                className={`relative block w-full cursor-pointer overflow-hidden rounded-3xl border p-0 text-left transition-[flex-grow,height,border-color] duration-500 ease-out outline-none focus-visible:ring-2 focus-visible:ring-lime-600 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 motion-reduce:transition-none dark:focus-visible:ring-[#c7f36b] dark:focus-visible:ring-offset-[#17231f] lg:h-120 ${
                                     isActive
-                                        ? 'h-[27rem] border-lime-600 lg:flex-[4_1_0%] dark:border-[#c7f36b]/70'
+                                        ? 'h-108 border-lime-600 lg:flex-[4_1_0%] dark:border-[#c7f36b]/70'
                                         : 'h-20 border-stone-200 hover:border-lime-600/60 lg:flex-[1_1_0%] dark:border-white/10 dark:hover:border-[#c7f36b]/40'
                                 }`}
                             >
@@ -115,7 +115,7 @@ export default function TeamSection() {
                                     aria-hidden='true'
                                     className={`absolute inset-0 transition-opacity duration-500 ${
                                         isActive
-                                            ? 'bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-transparent opacity-100'
+                                            ? 'bg-linear-to-t from-stone-950/90 via-stone-950/30 to-transparent opacity-100'
                                             : 'bg-stone-950/55 opacity-100'
                                     }`}
                                 />
@@ -148,7 +148,7 @@ export default function TeamSection() {
 
                                 {/* Expanded state: full details */}
                                 <span
-                                    className={`absolute inset-x-0 bottom-0 flex flex-col p-6 transition-opacity duration-300 sm:p-8 lg:w-[30rem] ${
+                                    className={`absolute inset-x-0 bottom-0 flex flex-col p-6 transition-opacity duration-300 sm:p-8 lg:w-120 ${
                                         isActive
                                             ? 'opacity-100 delay-300'
                                             : 'pointer-events-none opacity-0'
