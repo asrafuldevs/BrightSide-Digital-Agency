@@ -1,50 +1,165 @@
-import bcrypt from 'bcryptjs';
 import db from '../../config/database.js';
 import ApiError from '../../utils/ApiError.js';
 
-export const registerUser = async (userData) => {
-    const { name, email, phoneNumber, password } = userData;
+// Get All Users
+export const getAllUsers = async (query) => {
+    const { search, role, page = 1, limit = 10 } = query;
 
-    // Check existing email
-    const [emailExists] = await db.execute(
-        'SELECT id FROM users WHERE email = ? LIMIT 1',
-        [email]
-    );
+    const conditions = ['is_deleted = FALSE'];
+    const values = [];
 
-    if (emailExists.length > 0) {
-        throw new ApiError(409, 'Email already exists');
+    // Search by Name, Email or Phone
+    if (search) {
+        conditions.push(`(
+            name LIKE ?
+            OR email LIKE ?
+            OR phone_number LIKE ?
+        )`);
+
+        const searchValue = `%${search}%`;
+
+        values.push(searchValue, searchValue, searchValue);
     }
 
-    // Check existing phone number
-    const [phoneExists] = await db.execute(
-        'SELECT id FROM users WHERE phone_number = ? LIMIT 1',
-        [phoneNumber]
-    );
-
-    if (phoneExists.length > 0) {
-        throw new ApiError(409, 'Phone number already exists');
+    // Filter by Role
+    if (role) {
+        conditions.push('role = ?');
+        values.push(role);
     }
 
-    // Hash password
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const whereClause = `WHERE ${conditions.join(' AND ')}`;
 
-    // Create user
-    const [result] = await db.execute(
-        `INSERT INTO users (
+    const currentPage = Math.max(1, Number(page) || 1);
+    const pageLimit = Math.min(100, Math.max(1, Number(limit) || 10));
+
+    const offset = (currentPage - 1) * pageLimit;
+
+    // Total Users
+    const [countResult] = await db.execute(
+        `SELECT COUNT(*) AS total
+        FROM users
+        ${whereClause}`,
+        values
+    );
+
+    const total = countResult[0].total;
+
+    // User List
+    const [users] = await db.execute(
+        `SELECT
+            id,
             name,
             email,
-            phone_number,
-            password
-        ) VALUES (?, ?, ?, ?)`,
-        [name, email, phoneNumber, hashedPassword]
+            phone_number AS phoneNumber,
+            role,
+            avatar_url AS avatarUrl,
+            created_at,
+            updated_at
+        FROM users
+        ${whereClause}
+        ORDER BY created_at DESC
+        LIMIT ? OFFSET ?`,
+        [...values, pageLimit, offset]
     );
 
-    // Return safe user data
     return {
-        id: result.insertId,
-        name,
-        email,
-        phoneNumber,
-        role: 'USER',
+        users,
+        pagination: {
+            total,
+            page: currentPage,
+            limit: pageLimit,
+            totalPages: Math.ceil(total / pageLimit),
+        },
     };
+};
+
+// Get Single User
+export const getUserById = async (id) => {
+    const [users] = await db.execute(
+        `SELECT
+            id,
+            name,
+            email,
+            phone_number AS phoneNumber,
+            role,
+            avatar_url AS avatarUrl,
+            created_at,
+            updated_at
+        FROM users
+        WHERE id = ? AND is_deleted = FALSE
+        LIMIT 1`,
+        [id]
+    );
+
+    if (!users.length) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    return users[0];
+};
+
+const updateFields = {
+    name: 'name',
+    email: 'email',
+    phoneNumber: 'phone_number',
+    avatarUrl: 'avatar_url',
+};
+
+// Update User
+export const updateUser = async (id, userData) => {
+    await getUserById(id);
+
+    const updates = [];
+    const values = [];
+
+    for (const [key, column] of Object.entries(updateFields)) {
+        if (userData[key] !== undefined) {
+            updates.push(`${column} = ?`);
+            values.push(userData[key]);
+        }
+    }
+
+    if (!updates.length) {
+        throw new ApiError(400, 'No fields provided for update');
+    }
+
+    values.push(id);
+
+    await db.execute(
+        `UPDATE users
+            SET ${updates.join(', ')}
+            WHERE id = ? AND is_deleted = FALSE`,
+        values
+    );
+
+    return getUserById(id);
+};
+
+export const updateUserRole = async (id, role) => {
+    await getUserById(id);
+
+    await db.execute(
+        `UPDATE users
+            SET role = ?
+            WHERE id = ? AND is_deleted = FALSE`,
+        [role, id]
+    );
+
+    return getUserById(id);
+};
+
+
+
+
+export const deleteUser = async (id) => {
+    await getUserById(id);
+
+    await db.execute(
+        `UPDATE users
+            SET is_deleted = TRUE
+            WHERE id = ?`,
+        [id]
+    );
+
+    return null;
 };

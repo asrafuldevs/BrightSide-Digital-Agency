@@ -7,7 +7,53 @@ import {
     verifyRefreshToken,
 } from '../../utils/jwt.js';
 
+//register
+export const registerUser = async (userData) => {
+    const { name, email, phoneNumber, password } = userData;
 
+    // Check existing email
+    const [emailExists] = await db.execute(
+        'SELECT id FROM users WHERE email = ? LIMIT 1',
+        [email]
+    );
+
+    if (emailExists.length > 0) {
+        throw new ApiError(409, 'Email already exists');
+    }
+
+    // Check existing phone number
+    const [phoneExists] = await db.execute(
+        'SELECT id FROM users WHERE phone_number = ? LIMIT 1',
+        [phoneNumber]
+    );
+
+    if (phoneExists.length > 0) {
+        throw new ApiError(409, 'Phone number already exists');
+    }
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 12);
+
+    // Create user
+    const [result] = await db.execute(
+        `INSERT INTO users (
+            name,
+            email,
+            phone_number,
+            password
+        ) VALUES (?, ?, ?, ?)`,
+        [name, email, phoneNumber, hashedPassword]
+    );
+
+    // Return safe user data
+    return {
+        id: result.insertId,
+        name,
+        email,
+        phoneNumber,
+        role: 'USER',
+    };
+};
 
 // Login
 export const loginUser = async (email, password) => {
@@ -45,10 +91,6 @@ export const loginUser = async (email, password) => {
     };
 };
 
-
-
-
-
 // Refresh Access Token
 export const refreshAccessToken = async (refreshToken) => {
     if (!refreshToken) {
@@ -84,4 +126,48 @@ export const refreshAccessToken = async (refreshToken) => {
         email: user.email,
         role: user.role,
     });
+};
+
+export const changeUserPassword = async (
+    userId,
+    currentPassword,
+    newPassword
+) => {
+    const [users] = await db.execute(
+        `SELECT id, password
+            FROM users
+            WHERE id = ? AND is_deleted = FALSE
+            LIMIT 1`,
+        [userId]
+    );
+
+    if (!users.length) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    const user = users[0];
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+    if (!isMatch) {
+        throw new ApiError(400, 'Current password is incorrect');
+    }
+
+    if (currentPassword === newPassword) {
+        throw new ApiError(
+            400,
+            'New password must be different from current password'
+        );
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 12);
+
+    await db.execute(
+        `UPDATE users
+            SET password = ?
+            WHERE id = ?`,
+        [hashedPassword, userId]
+    );
+
+    return null;
 };

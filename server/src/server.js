@@ -1,8 +1,7 @@
 import 'dotenv/config';
-
+import createAllTables from './database/sql.js';
 const { default: app } = await import('./app.js');
 const { default: db } = await import('./config/database.js');
-const { default: createAllTables } = await import('./utils/sql.js');
 
 const PORT = process.env.PORT || 5000;
 
